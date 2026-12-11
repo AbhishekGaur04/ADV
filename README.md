@@ -36,8 +36,8 @@ Node.js is needed only for the optional JavaScript syntax checks.
 
 ## Current integration status
 
-The homepage remembers Hindi/English preference on the visitor's device. The inquiry assistant currently offers browser-local topic guidance only. **Automated WhatsApp messaging is not connected**: the business number and provider configuration are still required. No inquiry messages are sent by this preview.
+The homepage remembers Hindi/English preference on the visitor's device. The inquiry panel currently offers browser-local topic guidance only. **Automated WhatsApp messaging is not connected**: the business number and provider configuration are still required. No inquiry messages are sent by this preview.
 
-The `.openai/hosting.json` file preserves the existing Sites project identity. Pushing to GitHub does not itself publish the website.
+The hosting manifest preserves the existing deployment identity. Pushing to GitHub does not itself publish the website.
 
 The Jaipur High Court photograph is an existing project asset attributed to LiveLaw in the website footer. Confirm image usage rights before public redistribution. The practice is independent of the court.
