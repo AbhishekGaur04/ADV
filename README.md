@@ -4,7 +4,21 @@ Responsive legal-practice website for **Adv. Ram Ratan Meena**, with **Adv. Suni
 
 ## Run locally
 
-Requires Python 3.9 or later. No packages, hosting account, Node.js or Vercel setup are needed to run the website.
+The ready-to-run website is plain HTML, CSS and JavaScript in `dist/`.
+There is no login, account requirement or visitor access list in the local website.
+Serve it directly from the project folder:
+
+```sh
+python -m http.server 8000 --bind 127.0.0.1 --directory dist
+```
+
+Open http://localhost:8000. On Windows, `./start.cmd` runs the same server.
+Edit the files inside `dist/` and refresh the browser to see changes. No build or
+package installation is required. Keep the terminal open and stop with **Ctrl+C**.
+
+### Optional: regenerate pages from the Python templates
+
+Requires Python 3.9 or later. No packages, hosting account, Node.js or Vercel setup are needed.
 
 ```sh
 python run.py
@@ -21,8 +35,9 @@ cd "C:\Users\pulki\OneDrive\Documents\ChatGPT\sunil\meena-advocates"
 py -3 run.py
 ```
 
-Alternatively run `start.cmd` (or `./start.cmd` in PowerShell). On macOS/Linux,
-use `python3 run.py`. Absolute paths to `run.py` also work from any directory.
+On macOS/Linux, use `python3 run.py`. Absolute paths to `run.py` also work from any directory.
+Regenerating overwrites generated HTML in `dist/`, so keep permanent HTML changes
+in the Python templates if you use this optional workflow.
 
 If port 8000 is occupied, use `python run.py --port 8001`. Build and check without
 starting a server with `python run.py --check`.
@@ -49,7 +64,7 @@ requires an internet connection; system fonts are used if it is unavailable.
 - `source/original.html`: source sections for the supporting pages.
 - `build.py`: generates the nine HTML pages in `dist/`.
 - `run.py`: builds, verifies and serves only `dist/`, independent of the terminal's working directory.
-- `start.cmd`: Windows launcher.
+- `start.cmd`: Windows launcher for serving the static files directly, without rebuilding.
 - `verify_content.py`: checks local links, assets and supporting-page content.
 - `dist/`: deployable static website.
 
