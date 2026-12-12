@@ -41,9 +41,6 @@ There is no Python dependency for development, builds or deployment.
 - `assets/`: court photo and site mark.
 - `vite.config.js`: automatically discovers HTML entries; preserves multipage routing.
 - `dist/`: generated production output; do not edit or commit it.
-- `build.py`, `premium_home.py`, `legal_sections.py`, `source/`: optional legacy Python templates.
-  Running `python build.py` overwrites root HTML from these templates; use only deliberately.
-- `run.py`: optional Python wrapper that runs the npm production build then serves it.
 
 ## Vercel
 
@@ -64,15 +61,6 @@ Unknown paths should return 404 instead of the homepage.
 Verify /, /practice.html, /resources.html and /consultation.html?matter=Criminal%20matters
 by opening directly and refreshing. Check scripts, styles and images on the deployment
 URL and any custom domain, on desktop and mobile browsers.
-
-## Additional checks
-
-After npm run build, optional Python checks:
-
-```powershell
-python verify_content.py
-python -m unittest test_local_server.py
-```
 
 ## Integration status
 
