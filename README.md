@@ -4,14 +4,42 @@ Responsive legal-practice website for **Adv. Ram Ratan Meena**, with **Adv. Suni
 
 ## Run locally
 
-Requires Python 3. No package installation is needed.
+Requires Python 3.9 or later. No packages, hosting account, Node.js or Vercel setup are needed to run the website.
 
 ```sh
-python build.py
-python -m http.server 8766 --bind 127.0.0.1 --directory dist
+python run.py
 ```
 
-Open http://127.0.0.1:8766/ in your browser.
+Open http://127.0.0.1:8000/ in your browser. The command builds all pages, checks
+their content and links, then starts the server. Keep the terminal open; stop it
+with **Ctrl+C**. Restart after editing Python source. Refresh after CSS/JS edits.
+
+Windows PowerShell, from any directory:
+
+```powershell
+cd "C:\Users\pulki\OneDrive\Documents\ChatGPT\sunil\meena-advocates"
+py -3 run.py
+```
+
+Alternatively run `start.cmd` (or `./start.cmd` in PowerShell). On macOS/Linux,
+use `python3 run.py`. Absolute paths to `run.py` also work from any directory.
+
+If port 8000 is occupied, use `python run.py --port 8001`. Build and check without
+starting a server with `python run.py --check`.
+
+### Open on a phone on the same Wi-Fi
+
+```sh
+python run.py --host 0.0.0.0 --port 8000
+```
+
+Find the computer's local IPv4 address with `ipconfig` on Windows. On the phone,
+open `http://<that-address>:8000/`. Keep both devices on the same Wi-Fi and allow
+Python on your private network if Windows asks. `localhost` on the phone refers
+to the phone, not the computer. This is a local development server, not public hosting.
+
+The pages, scripts, styles and court photograph are served locally. Google Fonts
+requires an internet connection; system fonts are used if it is unavailable.
 
 ## Project structure
 
@@ -20,6 +48,8 @@ Open http://127.0.0.1:8766/ in your browser.
 - `legal_sections.py`: shared practice areas, commitments and court-reference content.
 - `source/original.html`: source sections for the supporting pages.
 - `build.py`: generates the nine HTML pages in `dist/`.
+- `run.py`: builds, verifies and serves only `dist/`, independent of the terminal's working directory.
+- `start.cmd`: Windows launcher.
 - `verify_content.py`: checks local links, assets and supporting-page content.
 - `dist/`: deployable static website.
 
@@ -28,6 +58,7 @@ Open http://127.0.0.1:8766/ in your browser.
 ```sh
 python build.py
 python verify_content.py
+python -m unittest test_local_server.py
 node --check dist/premium.js
 node --check dist/app.js
 ```
