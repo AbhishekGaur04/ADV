@@ -3,7 +3,7 @@ import re
 from urllib.parse import quote
 
 root = Path(__file__).parent
-dist = root / 'dist'
+dist = root  # Optional legacy template export; Vite alone writes dist/.
 original = (root / 'source/original.html').read_text(encoding='utf-8')
 names = 'Adv. Ram Ratan Meena &amp; Adv. Sunil Meena'
 plain_names = 'Adv. Ram Ratan Meena & Adv. Sunil Meena'
@@ -50,6 +50,8 @@ for route,label in pages:
     if route == 'index':
         from premium_home import render
         html = render()
+    html = html.replace('<script src=', '<script type="module" src=')
+    html = html.replace('premium.css?v=1', 'premium.css').replace('premium.js?v=1', 'premium.js')
     (dist/f'{route}.html').write_text(html,encoding='utf-8')
 print(f'Built {len(pages)} standalone pages.')
 

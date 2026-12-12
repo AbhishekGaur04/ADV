@@ -23,16 +23,20 @@ class LocalServerTests(unittest.TestCase):
         cls.thread.join(timeout=5)
 
     def test_homepage_and_assets(self):
-        for path, expected in [('/', b'Ram Ratan Meena'), ('/premium.css', b'.hero'),
-                               ('/premium.js', b'setLanguage'),
+        for path, expected in [('/', b'Ram Ratan Meena'),
                                ('/consultation.html?matter=Criminal%20matters', b'consultation')]:
             with self.subTest(path=path), urlopen(self.base + path, timeout=5) as response:
                 self.assertEqual(response.status, 200)
                 self.assertIn(expected, response.read())
                 self.assertEqual(response.headers['Cache-Control'], 'no-store')
-        with urlopen(self.base + '/assets/jaipur-high-court.jpg', timeout=5) as response:
-            self.assertEqual(response.headers.get_content_type(), 'image/jpeg')
-            self.assertGreater(len(response.read()), 1000)
+        # Vite fingerprints assets; check the actual output instead of fixed names.
+        for file in DIST.rglob('*'):
+            if file.is_file():
+                with self.subTest(file=file.name), urlopen(
+                    self.base + '/' + file.relative_to(DIST).as_posix(), timeout=5
+                ) as response:
+                    self.assertEqual(response.status, 200)
+                    self.assertEqual(response.read(), file.read_bytes())
 
     def test_no_source_or_directory_listing(self):
         for path in ['/assets/', '/missing-page', '/../build.py', '/%2e%2e/build.py', '/.git/config']:

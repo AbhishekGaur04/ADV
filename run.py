@@ -1,10 +1,11 @@
-"""Build, verify and serve the website using only the Python standard library."""
+"""Optional Python wrapper for the npm production build and local preview."""
 import argparse
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import subprocess
 import sys
+import shutil
 
 ROOT = Path(__file__).resolve().parent
 DIST = ROOT / 'dist'
@@ -43,10 +44,14 @@ def main():
                         help='Default: this computer only. Use 0.0.0.0 for your local network.')
     parser.add_argument('--check', action='store_true', help='Build and verify, then exit.')
     args = parser.parse_args()
-    for script in ('build.py', 'verify_content.py'):
-        result = subprocess.run([sys.executable, str(ROOT / script)], cwd=ROOT)
+    npm = shutil.which('npm.cmd' if sys.platform == 'win32' else 'npm')
+    if not npm:
+        print('Node.js and npm are required. Install Node.js, then run npm install.', file=sys.stderr)
+        return 1
+    for command in ([npm, 'run', 'build'], [sys.executable, str(ROOT / 'verify_content.py')]):
+        result = subprocess.run(command, cwd=ROOT)
         if result.returncode:
-            print(f'Startup stopped: {script} failed. Fix the error above and try again.', file=sys.stderr)
+            print('Startup stopped: build or verification failed. See the error above.', file=sys.stderr)
             return result.returncode
     if args.check:
         return 0
@@ -62,7 +67,7 @@ def main():
     if args.host == '0.0.0.0':
         print(f'Phone on the same Wi-Fi: http://<your-computer-LAN-IP>:{args.port}/', flush=True)
     print('Keep this terminal open. Stop with Ctrl+C.\n'
-          'After editing Python source, stop and restart to rebuild.', flush=True)
+          'For live editing, use npm run dev instead.', flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:

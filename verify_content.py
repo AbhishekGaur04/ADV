@@ -15,7 +15,7 @@ for page in root.glob('*.html'):
     for link in parser.links:
         u=urlsplit(link)
         if not u.scheme and u.path:
-            assert (root/unquote(u.path)).exists(), (page,link)
+            assert (root/unquote(u.path).lstrip('/')).exists(), (page,link)
 practice=(root/'practice.html').read_text(encoding='utf-8')
 consult=(root/'consultation.html').read_text(encoding='utf-8')
 assert practice.count('data-category=')==14
