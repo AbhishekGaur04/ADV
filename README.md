@@ -34,6 +34,19 @@ node --check dist/app.js
 
 Node.js is needed only for the optional JavaScript syntax checks.
 
+## Deploy to Vercel
+
+Import the `AbhishekGaur04/ADV` repository and use `main` as the production branch.
+Keep the project Root Directory at the repository root (`.`), not `dist`.
+The included `vercel.json` selects the static-site preset and serves the committed
+`dist/` directory without an installation or build step. The homepage is
+`dist/index.html`; the supporting pages and assets remain at their existing URLs.
+
+After changing Python source, run `python build.py` and `python verify_content.py`,
+then commit the updated source and generated `dist/` files together. A connected
+Vercel project can deploy each push automatically. If an existing deployment still
+returns 404, confirm the root directory and redeploy the latest `main` commit.
+
 ## Current integration status
 
 The homepage remembers Hindi/English preference on the visitor's device. The inquiry panel currently offers browser-local topic guidance only. **Automated WhatsApp messaging is not connected**: the business number and provider configuration are still required. No inquiry messages are sent by this preview.
